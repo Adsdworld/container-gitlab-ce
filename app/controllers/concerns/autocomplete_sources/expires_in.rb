@@ -4,7 +4,7 @@ module AutocompleteSources
   module ExpiresIn
     extend ActiveSupport::Concern
 
-    AUTOCOMPLETE_EXPIRES_IN = 3.minutes
+    AUTOCOMPLETE_EXPIRES_IN = 0.seconds
     AUTOCOMPLETE_CACHED_ACTIONS = [:members, :labels].freeze
 
     included do

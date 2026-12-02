@@ -1,0 +1,30 @@
+= javascript_tag nonce: content_security_policy_nonce do
+  :plain
+    (function () {
+      var fr = document.documentElement.lang.indexOf('fr') === 0;
+
+      function label(seconds) {
+        var minutes = Math.floor(seconds / 60);
+        var rest = seconds % 60;
+        if (minutes >= 60) return null; // keep the server text for older dates
+        if (minutes === 0) return fr ? 'il y a ' + rest + ' s' : rest + ' seconds ago';
+        var unit = minutes === 1 ? 'minute' : 'minutes';
+        return fr
+          ? 'il y a ' + minutes + ' min et ' + rest + ' s'
+          : minutes + ' ' + unit + ' and ' + rest + ' seconds ago';
+      }
+
+      function tick() {
+        var now = Date.now();
+        document.querySelectorAll('time.js-timeago').forEach(function (el) {
+          var time = Date.parse(el.getAttribute('datetime'));
+          if (isNaN(time)) return;
+          var text = label(Math.max(0, Math.floor((now - time) / 1000)));
+          if (text !== null && el.textContent !== text) el.textContent = text;
+        });
+      }
+
+      tick();
+      setInterval(tick, 1000);
+      document.addEventListener('visibilitychange', tick);
+    })();
