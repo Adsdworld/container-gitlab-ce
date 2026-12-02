@@ -16,11 +16,15 @@
 
       function tick() {
         var now = Date.now();
-        document.querySelectorAll('time.js-timeago').forEach(function (el) {
+        // Vue-rendered times have no js-timeago class: update the text node in place so Vue keeps its reference
+        document.querySelectorAll('time[datetime]').forEach(function (el) {
+          var node = el.firstChild;
+          if (el.childNodes.length !== 1 || node.nodeType !== 3) return;
+          if (!/\bago$|^il y a/.test(node.nodeValue)) return; // absolute dates stay as they are
           var time = Date.parse(el.getAttribute('datetime'));
           if (isNaN(time)) return;
           var text = label(Math.max(0, Math.floor((now - time) / 1000)));
-          if (text !== null && el.textContent !== text) el.textContent = text;
+          if (text !== null && node.nodeValue !== text) node.nodeValue = text;
         });
       }
 
