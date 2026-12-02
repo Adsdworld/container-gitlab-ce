@@ -108,10 +108,6 @@ class SearchController < ApplicationController
               end
     end
 
-    # Short cache: tab switches re-fetch the same counts, and a briefly
-    # stale count is an acceptable tradeoff.
-    expires_in 1.minute
-
     render json: { count: count }
 
     record_search_apdex(observe_duration: false)
@@ -150,9 +146,6 @@ class SearchController < ApplicationController
     @scope = nil
     @search_type = nil
     @search_level = nil
-
-    # Cache the response on the frontend
-    expires_in 1.minute
 
     results = nil
     @search_attempted = true
