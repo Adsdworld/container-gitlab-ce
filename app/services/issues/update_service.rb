@@ -171,6 +171,22 @@ module Issues
     end
 
     override :after_update
+    def handle_label_changes(issue, old_labels)
+      return false unless super
+
+      keep_one_status_label(issue, old_labels)
+      true
+    end
+
+    # Sprint groups of this fork: a new status label replaces the previous one
+    def keep_one_status_label(issue, old_labels)
+      added = (issue.labels.to_a - old_labels).select { |label| ::Gitlab::Sprint::STATUS_LABELS.include?(label.title) }
+      return if added.empty? || !::Gitlab::Sprint.group_for(issue.project)
+
+      others = issue.labels.to_a.select { |label| ::Gitlab::Sprint::STATUS_LABELS.include?(label.title) } - [added.last]
+      issue.labels.delete(*others) if others.any?
+    end
+
     def after_update(issue, old_associations)
       super
 

@@ -121,6 +121,9 @@ module MergeRequests
       if issue.is_a?(Issue)
         # Doing this check here only to save a scheduled worker. The worker will also do this policy check.
         return if !skip_authorization && !Ability.allowed?(current_user, :update_issue, issue)
+        # Sprint groups of this fork: the issue goes to Done and stays open
+        return if ::Sprints::SetStatusService.new(issue, current_user).execute(::Gitlab::Sprint::DONE)
+
         return unless issue.autoclose_by_merged_closing_merge_request?
 
         worker_args = [project.id,

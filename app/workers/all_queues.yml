@@ -1556,6 +1556,16 @@
   :idempotent: true
   :tags: []
   :queue_namespace: :cronjob
+- :name: cronjob:sprints_rollover
+  :worker_name: Sprints::RolloverWorker
+  :feature_category: :team_planning
+  :has_external_dependencies: false
+  :urgency: :low
+  :resource_boundary: :unknown
+  :weight: 1
+  :idempotent: true
+  :tags: []
+  :queue_namespace: :cronjob
 - :name: cronjob:stuck_ci_jobs
   :worker_name: StuckCiJobsWorker
   :feature_category: :continuous_integration

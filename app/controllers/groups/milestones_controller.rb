@@ -23,6 +23,12 @@ class Groups::MilestonesController < Groups::ApplicationController
     end
   end
 
+  def current
+    return render_404 unless ::Gitlab::Sprint.enabled?(group)
+
+    redirect_to milestone_path(::Sprints::EnsureMilestonesService.new(group).execute)
+  end
+
   def new
     @noteable = @milestone = Milestone.new
   end

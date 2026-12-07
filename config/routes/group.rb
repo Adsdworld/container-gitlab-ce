@@ -110,6 +110,8 @@ constraints(Namespaces::GroupUrlConstraint.new) do
     resources :terraform_module_registry, only: [:index], as: :infrastructure_registry, controller: 'infrastructure_registry'
     get :infrastructure_registry, to: redirect('groups/%{group_id}/-/terraform_module_registry')
 
+    get 'milestones/current', to: 'milestones#current', as: :current_milestone
+
     resources :milestones, constraints: { id: %r{[^/]+} } do
       member do
         get :issues

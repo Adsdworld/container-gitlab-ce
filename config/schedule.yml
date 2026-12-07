@@ -613,3 +613,7 @@ work_items_traversal_ids_healing_cron_worker:
 x509_issuer_crl_check_worker:
   class: X509IssuerCrlCheckWorker
   cron: "30 1 * * *"
+
+sprints_rollover_worker:
+  cron: '5 * * * *'
+  class: Sprints::RolloverWorker
